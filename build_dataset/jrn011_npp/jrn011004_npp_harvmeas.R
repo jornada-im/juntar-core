@@ -6,10 +6,10 @@ library(tidyverse)
 library(readxl)
 
 source('config.R')
-out_path <- paste(im_path, 'Core_packages/210011004_npp_harvmeas', sep='/')
+out_path <- file.path(im_path,  'Core_packages/210011004_npp_harvmeas')
 
 # Output data file name
-f_out <- paste(out_path, "jrn011004_npp_ref_harvest_meas.test.csv", sep='/')
+f_out <- file.path(out_path, "jrn011004_npp_ref_harvest_meas.test.csv")
 
 # Load the most recent datafile (should be a dated csv exported from the
 # DataArchive folder), remove some columns that John has added, then export a 
@@ -20,8 +20,8 @@ f_out <- paste(out_path, "jrn011004_npp_ref_harvest_meas.test.csv", sep='/')
 #   select(-USDA_code, -Species_binomial, -form, -habit, -cpath)
 
 # OR - just read straight from his spreadsheet
-df_in = read_excel(paste(entry_path, 'Npp_Harv',
-                   'nppharv_dataentry_1989-current.xlsx', sep='/'),
+df_in = read_excel(file.path(entry_path, 'Npp_Harv',
+                   'nppharv_dataentry_1989-current.xlsx'),
                    sheet='pq_for_IM_id-011004', na=c('NA', ''),
                    col_types = c('numeric', 'text', 'date', rep('text',3),
                                  rep('numeric',10), rep('text', 6))) %>%
@@ -49,7 +49,7 @@ write.csv(df.export, f_out, quote=F, row.names=F)
 # Now the plantlist
 
 # Output data file name
-f_out <- paste(out_path, "jrn011004_plant_codes.csv", sep='/')
+f_out <- file.path(out_path, "jrn011004_plant_codes.csv")
 
 # Get the taxonomic merge code
 ## The chdir argument lets the sourced script use relative paths

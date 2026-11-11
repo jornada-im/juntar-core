@@ -5,16 +5,16 @@
 library(tidyverse)
 
 source('config.R')
-in_path <- paste(im_path, "dataprep/jrn011_npp/field", sep='/')
-out_path <- paste(im_path, 'Core_packages/210011002_npp_quadmeas', sep='/')
+in_path <- file.path(im_path, "dataprep/jrn011_npp/field")
+out_path <- file.path(im_path, 'Core_packages/210011002_npp_quadmeas')
 
 # Output data file name
-f_out <- paste(out_path, "jrn011002_npp_quadrat_meas.test.csv", sep='/')
+f_out <- file.path(out_path, "jrn011002_npp_quadrat_meas.test.csv")
 
 
 # Read in data file from Heather that goes to 2017
 # Need to figure out origin of this...
-df1 <- read_csv(paste(in_path, "Jornada_011002_npp_quad_data.csv", sep='/'),
+df1 <- read_csv(file.path(in_path, "Jornada_011002_npp_quad_data.csv"),
                 skip=40, na = c(".", ""),
                 col_types = cols(
                   fileid = col_character(),
@@ -58,7 +58,7 @@ df1 %>% filter(spp=='MISS') %>% count() # so is miss the same as NONE?
 count <- 1
 for (y in c(2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025)){
   for (s in c("w", "s", "f")){
-    fname <- paste0(in_path, '/processed/nppq', y, s, '_gm.DAT')
+    fname <- file.path(in_path, paste0('/processed/nppq', y, s, '_gm.DAT'))
     df <- read_delim(fname, delim=' ', na = c(".", "", "NA"))
     if (count == 1 & s == "w"){
       df2 <- df
@@ -139,7 +139,7 @@ write.csv(df.export, f_out, quote=F, row.names=F)
 # Now the plantlist
 
 # Output data file name
-f_out <- paste(out_path, "jrn011002_plant_codes.csv", sep='/')
+f_out <- file.path(out_path, "jrn011002_plant_codes.csv")
 
 df.plantlist <- tm$plant_list %>%
   select(everything(), -usda_plants_crossref_comment)

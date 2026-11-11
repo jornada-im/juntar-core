@@ -5,16 +5,17 @@
 library(tidyverse)
 
 source('config.R')
-out_path <- paste(im_path, 'Core_packages/210011003_npp_summaries', sep='/')
+in_path <- file.path(im_path, "dataprep/jrn011_npp/anpp/archive")
+out_path <- file.path(im_path, 'Core_packages/210011003_npp_summaries')
 
 # Output data file name
-f_out <- paste(out_path, "jrn011003_NPP_annual_site_summary.test.csv", sep='/')
+f_out <- file.path(out_path, "jrn011003_NPP_annual_site_summary.test.csv")
 
 # Input data
 f_in <- "npp_annual_test.csv"
 # Read in data file 
-df <- read_csv(paste0(dsource,f_in),
-               skip=0, na = c(".", "","NA")) %>%
+df <- read_csv(file.path(in_path, f_in),
+               skip=0, na = c(".", "", "NA")) %>%
   select(year, zone=ZONE, site=SITE, npp_g_m2 = `annual NPP (g/m2)`)
 
 

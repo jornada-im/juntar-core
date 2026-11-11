@@ -5,17 +5,17 @@
 library(tidyverse)
 
 source('config.R')
-in_path <- paste(im_path, "dataprep/jrn011_npp/biomass/processed", sep='/')
-out_path <- paste(im_path, 'Core_packages/210011001_npp_detailed_biomass', sep='/')
+in_path <- file.path(im_path, "dataprep/jrn011_npp/biomass/processed")
+out_path <- file.path(im_path, 'Core_packages/210011001_npp_detailed_biomass')
 
 # Output data file name
-f_out <- paste(out_path, "jrn011001_NPP_quadrat_estimates_SppSiteSeas.test.csv", sep='/')
+f_out <- file.path(out_path, "jrn011001_NPP_quadrat_estimates_SppSiteSeas.test.csv")
 
 # Input data
 f_in <- 'biomass_reference_test.csv'
 
 # Read in data file from Heather that goes to 2017
-df <- read_csv(paste(in_path, f_in, sep="/"),
+df <- read_csv(file.path(in_path, f_in),
                 skip=0, na = c(".", "","NA")) %>%
   select(-form, -path)
 
@@ -48,7 +48,7 @@ write.csv(df.export, f_out, quote=F, row.names=F)
 # Now the plantlist
 
 # Output data file name
-f_out <- paste(out_path, "jrn011001_plant_codes.csv", sep='/')
+f_out <- file.path(out_path, "jrn011001_plant_codes.csv")
 
 df.plantlist <- tm$plant_list %>%
   select(everything())
