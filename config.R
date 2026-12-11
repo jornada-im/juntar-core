@@ -1,5 +1,5 @@
 # Root path is set via JORNADA_ROOT in the project .Renviron file.
-# Copy .Renviron.example to .Renviron and fill in your local path.
+# Copy .Renviron.template from juntar to .Renviron and fill in your local path.
 # Or, usethis::edit_r_environ("project") opens it for editing.
 root_path <- Sys.getenv("JORNADA_ROOT")
 if (root_path == "") {
